@@ -1,0 +1,27 @@
+# Qwen Image Edit API Server Configuration
+# Optimized for 8GB GPU deployment
+
+# API Settings
+api_host: "0.0.0.0"
+api_port: 8000
+api_title: "Qwen Image Edit API"
+api_version: "1.0.0"
+
+# Model Settings
+# For 8GB GPU, use quantized version:
+# - Qwen/Qwen2-VL-7B-Instruct-GPTQ-Int4 (Recommended, ~4-5GB VRAM)
+# - Qwen/Qwen2-VL-2B-Instruct (Alternative, ~2-3GB VRAM)
+model_name: "Qwen/Qwen2-VL-7B-Instruct-GPTQ-Int4"
+model_cache_dir: "./models"
+device: "cuda"
+max_pixels: 802816  # 1024 * 28 * 28
+
+# Performance Settings
+max_workers: 1  # Single worker for 8GB GPU
+torch_dtype: "auto"
+trust_remote_code: true
+
+# Generation Settings
+max_new_tokens: 1024
+temperature: 0.7
+top_p: 0.9
